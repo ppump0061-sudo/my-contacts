@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>เหล่า5/3 · MEMBER5/3</title>
+<title>Maison de Contacts · สมุดรายชื่อ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Prompt:wght@300;400;500&display=swap">
 <style>
-:root{--bg:#150f10;--bg2:#1f1517;--card:#251a1c;--gold:#d8b76b;--gold2:#f2dca0;--ivory:#f4ecd9;--mute:#a89a86;--line:rgba(216,183,107,.22);--danger:#d9726a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="light"]{--bg:#f6f0e2;--bg2:#efe6d2;--card:#fffaf0;--gold:#9c7a2c;--gold2:#7a5c16;--ivory:#2a1d14;--mute:#7a6b58;--line:rgba(156,122,44,.3)}
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f0e2;--bg2:#efe6d2;--card:#fffaf0;--gold:#9c7a2c;--gold2:#7a5c16;--ivory:#2a1d14;--mute:#7a6b58;--line:rgba(156,122,44,.3)}}
+:root{--g1:#b8923f;--g2:#f0d58f;--bg:#150f10;--bg2:#1f1517;--card:#251a1c;--gold:#d8b76b;--gold2:#f2dca0;--ivory:#f4ecd9;--mute:#a89a86;--line:color-mix(in srgb,var(--gold) 22%,transparent);--danger:#d9726a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f6f0e2;--bg2:#efe6d2;--card:#fffaf0;--gold:#9c7a2c;--gold2:#7a5c16;--ivory:#2a1d14;--mute:#7a6b58;--line:color-mix(in srgb,var(--gold) 30%,transparent)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f0e2;--bg2:#efe6d2;--card:#fffaf0;--gold:#9c7a2c;--gold2:#7a5c16;--ivory:#2a1d14;--mute:#7a6b58;--line:color-mix(in srgb,var(--gold) 30%,transparent)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:radial-gradient(1000px 500px at 80% -10%,rgba(216,183,107,.12),transparent 60%),var(--bg);color:var(--ivory);font-family:'Prompt',system-ui,sans-serif;font-weight:300}
+body{margin:0;min-height:100vh;background:radial-gradient(1000px 500px at 80% -10%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 60%),var(--bg);color:var(--ivory);font-family:'Prompt',system-ui,sans-serif;font-weight:300}
 .wrap{max-width:1040px;margin:0 auto;padding:36px 20px 90px}
 header{text-align:center;margin-bottom:30px}
 .crest{width:54px;height:54px;margin:0 auto 10px;color:var(--gold);animation:glow 4s ease-in-out infinite}
@@ -23,23 +23,23 @@ h1{font-family:'Cormorant Garamond','Prompt',serif;font-weight:600;font-size:cla
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;color:var(--gold)}
 input,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ivory);padding:12px 14px;border-radius:14px;font:inherit;outline:none;transition:.25s}
 .search input{padding-left:42px;border-radius:40px}
-input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,183,107,.18)}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 18%,transparent)}
 .btn{position:relative;overflow:hidden;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:11px 20px;border-radius:40px;font:inherit;font-weight:400;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .25s,color .25s}
-.btn:hover{background:rgba(216,183,107,.12)}
+.btn:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .btn:active{transform:scale(.94)}
-.btn.gold{background:linear-gradient(120deg,#b8923f,#f0d58f 50%,#b8923f);background-size:200% 100%;color:#2a1d0a;border-color:transparent;font-weight:500}
-.btn.gold:hover{background-position:100% 0;background:linear-gradient(120deg,#b8923f,#f0d58f 50%,#b8923f);background-size:200% 100%}
+.btn.gold{background:linear-gradient(120deg,var(--g1),var(--g2) 50%,var(--g1));background-size:200% 100%;color:#2a1d0a;border-color:transparent;font-weight:500}
+.btn.gold:hover{background-position:100% 0;background:linear-gradient(120deg,var(--g1),var(--g2) 50%,var(--g1));background-size:200% 100%}
 .btn svg{width:18px;height:18px}
 .btn:focus-visible,.ib:focus-visible,.card:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .tabs{display:flex;gap:6px}
-.tab.on{background:rgba(216,183,107,.18)}
+.tab.on{background:color-mix(in srgb,var(--gold) 18%,transparent)}
 .ripple{position:absolute;border-radius:50%;background:rgba(255,235,170,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
 @keyframes rp{to{transform:scale(4);opacity:0}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
 .card{position:relative;background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:22px 18px 16px;text-align:center;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;transform-style:preserve-3d}
-.card:hover{border-color:var(--gold);box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(216,183,107,.15)}
+.card:hover{border-color:var(--gold);box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px color-mix(in srgb,var(--gold) 15%,transparent)}
 .card:active{transform:scale(.97)!important}
-.av{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,#8c6a24,#f5de9c,#8c6a24,#f5de9c,#8c6a24);transition:transform .6s}
+.av{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,var(--g1),var(--g2),var(--g1),var(--g2),var(--g1));transition:transform .6s}
 .card:hover .av{transform:rotate(360deg)}
 .av>div{width:100%;height:100%;border-radius:50%;background:var(--bg2) center/cover;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:34px;color:var(--gold);transition:transform .6s}
 .card:hover .av>div{transform:rotate(-360deg)}
@@ -49,16 +49,22 @@ input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(21
 .motto{font-family:'Cormorant Garamond','Prompt',serif;font-style:italic;font-size:17px;color:var(--ivory);margin-top:8px;min-height:24px;line-height:1.35}
 .acts{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .ib{position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s}
-.ib:hover{background:rgba(216,183,107,.14);transform:translateY(-3px)}
+.ib:hover{background:color-mix(in srgb,var(--gold) 14%,transparent);transform:translateY(-3px)}
 .ib:active{transform:scale(.8) rotate(-12deg)}
 .ib svg{width:19px;height:19px}
 .star{position:absolute;top:12px;right:12px}
-.star.on{color:var(--gold2);background:rgba(216,183,107,.2)}
+.star.on{color:var(--gold2);background:color-mix(in srgb,var(--gold) 20%,transparent)}
 .star.on svg{fill:currentColor}
 .pop{animation:pop .55s}
 @keyframes pop{30%{transform:scale(1.5) rotate(25deg)}60%{transform:scale(.85)}100%{transform:scale(1)}}
 .spark{position:fixed;width:7px;height:7px;border-radius:50%;background:var(--gold2);pointer-events:none;z-index:99;animation:sp .7s ease-out forwards}
 @keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.swg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ivory);font:inherit;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.sw:hover{border-color:var(--gold);transform:translateY(-2px)}
+.sw:active{transform:scale(.95)}
+.sw.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.sw i{width:26px;height:26px;border-radius:50%;flex:none}
 .empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:50px 10px}
 .empty svg{width:56px;color:var(--gold);margin-bottom:10px}
 .modal{position:fixed;inset:0;background:rgba(10,6,6,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -82,6 +88,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 </head>
 <body>
 <button class="ib theme" id="theme" aria-label="สลับธีม"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="ib theme" id="pal" style="right:110px" aria-label="เลือกสีธีม"></button>
 <button class="ib theme" id="lock" style="right:62px;display:none" aria-label="เจ้าของเว็บ"></button>
 <div class="wrap">
 <header>
@@ -103,12 +110,13 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 <script>
 // ===== ตั้งค่าแก้ไขได้ที่นี่ =====
 const CONFIG={
-  title:'Forever Us 5/3',
-  subtitle:'ท้ายครูThanyarat',
+  title:'Maison de Contacts',
+  subtitle:'สมุดรายชื่อเพื่อนสุดพิเศษของคุณ',
   storageKey:'maison-contacts-v1',
+  defaultPalette:'gold',   // สีเริ่มต้น: gold, rose, emerald, royal, ocean, silver
   // ฐานข้อมูล Supabase: ใส่ 2 ค่านี้เพื่อให้ทุกเครื่องเห็นรายชื่อเดียวกัน (เว้นว่าง = เก็บในเบราว์เซอร์เครื่องเดียว)
-  supabaseUrl:'https://jgloqlghfvmnmilrljci.supabase.co/rest/v1/',   // เช่น https://abcdxyz.supabase.co
-  supabaseKey:'sb_publishable_MRFbvJcjhDhL9XSAS89vpg_Ja8MnvOP'    // anon public key
+  supabaseUrl:'sb_publishable_MRFbvJcjhDhL9XSAS89vpg_Ja8MnvOP',   // เช่น https://abcdxyz.supabase.co
+  supabaseKey:'https://jgloqlghfvmnmilrljci.supabase.co/rest/v1/'    // anon public key
 };
 // ================================
 const I={
@@ -128,6 +136,7 @@ ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="
 quote:'<path d="M9 7H5v6h4c0 2-1 3-3 4M19 7h-4v6h4c0 2-1 3-3 4"/>',
 lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
 unlock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.5"/>',
+palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2 0-1.500-1-1.700-1-3 0-1 1-2 2-2h3a3 3 0 0 0 3-3c0-4.400-4-8-9-8z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
 music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'};
 const ic=(n,f)=>`<svg viewBox="0 0 24 24" fill="${f||'none'}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 const $=s=>document.querySelector(s);
@@ -135,6 +144,19 @@ let list=[],filter='all',query='',editing=null,photo='';
 const KEY=CONFIG.storageKey;
 document.title=CONFIG.title;document.querySelector('h1').textContent=CONFIG.title;document.querySelector('.sub').textContent=CONFIG.subtitle;
 const seed=[{id:1,name:'ณัฐวุฒิ ศรีสุข',nick:'วุฒิ',ig:'wut.s',motto:'ล้มได้ แต่ต้องลุกให้ไว',email:'wut@example.com',bday:'1995-03-14',note:'เพื่อนสมัยมหาวิทยาลัย',fav:true,photo:''},{id:2,name:'พิมพ์ชนก รัตนา',nick:'พิม',ig:'pim_r',motto:'ทำวันนี้ให้ดีที่สุด',email:'',bday:'',note:'',fav:false,photo:''}];
+const K1=['bg','bg2','card','gold','gold2','g1','g2'],K2=['bg','bg2','card','gold','gold2','ivory','mute','g1','g2'];
+const PAL={
+gold:['ทองหรู',['#150f10','#1f1517','#251a1c','#d8b76b','#f2dca0','#b8923f','#f0d58f'],['#f6f0e2','#efe6d2','#fffaf0','#9c7a2c','#7a5c16','#2a1d14','#7a6b58','#b8923f','#f0d58f']],
+rose:['โรสโกลด์',['#170f12','#22151a','#2a1a20','#e0a0a8','#f6cfd3','#b86a78','#f6cfd3'],['#fbeff0','#f5e1e3','#fff7f7','#a8505f','#85384a','#3a1d24','#86656c','#c97b88','#f4c6cc']],
+emerald:['มรกต',['#0e1613','#14211c','#192a24','#6fcf9f','#b8efd3','#2f9c6c','#b8efd3'],['#eaf5ee','#d9ebe0','#f6fcf8','#1f7a52','#145a3b','#14281f','#56705f','#2f9c6c','#a9e3c4']],
+royal:['ม่วงราชา',['#130f1b','#1b1526','#231b31','#b79af0','#dccdfb','#7d5cc6','#dccdfb'],['#f1ecfa','#e5dcf5','#faf7ff','#6a45b8','#4d2f8f','#231838','#6c5f85','#8a68d1','#cdb9f5']],
+ocean:['ฟ้าสมุทร',['#0c141a','#121f28','#172a36','#6cb8e6','#b5e0f7','#2d86b8','#b5e0f7'],['#e8f3fa','#d6e9f4','#f5fbff','#1f6f9f','#14507a','#11283a','#57708a','#3b95c6','#a8d8f2']],
+silver:['เงินสง่า',['#121214','#1a1a1e','#212126','#c9ced6','#eef1f6','#8e95a1','#eef1f6'],['#eceef2','#dfe2e8','#f8f9fb','#5b6371','#3b424d','#1c2028','#6a7280','#8c94a3','#e4e8ef']]};
+let pal=CONFIG.defaultPalette||'gold',mode=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+try{pal=localStorage.getItem(KEY+'-pal')||pal;mode=localStorage.getItem(KEY+'-mode')||mode}catch(e){}
+if(!PAL[pal])pal='gold';
+function paint(){const r=document.documentElement,L=mode==='light',a=PAL[pal][L?2:1],k=L?K2:K1,o={};k.forEach((x,i)=>o[x]=a[i]);if(!L){o.ivory='#f4ecd9';o.mute='#a89a86'}r.dataset.theme=mode;for(const x in o)r.style.setProperty('--'+x,o[x])}
+paint();
 const REMOTE=!!(CONFIG.supabaseUrl&&CONFIG.supabaseKey);
 try{const s=localStorage.getItem(KEY);list=s?JSON.parse(s):(REMOTE?[]:seed)}catch(e){list=REMOTE?[]:seed}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}};
@@ -228,7 +250,10 @@ function openLogin(){openModal(`<h2>เข้าสู่ระบบเจ้�
 $('#lock').onclick=()=>{if(S){setS(null);applyMode();toast('ออกจากระบบแล้ว')}else openLogin()};
 $('#q').oninput=e=>{query=e.target.value;render()};
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');filter=t.dataset.f;render()});
-$('#theme').onclick=()=>{const r=document.documentElement,l=getComputedStyle(r).getPropertyValue('--bg').trim()==='#f6f0e2';r.dataset.theme=l?'dark':'light'};
+$('#theme').onclick=()=>{mode=mode==='light'?'dark':'light';try{localStorage.setItem(KEY+'-mode',mode)}catch(e){}paint()};
+function openPal(){openModal(`<h2>เลือกสีธีม</h2><div class="swg">${Object.keys(PAL).map(k=>`<button class="sw ${k===pal?'on':''}" data-p="${k}"><i style="background:linear-gradient(135deg,${PAL[k][1][5]},${PAL[k][1][6]})"></i>${PAL[k][0]}</button>`).join('')}</div><div class="row"><button class="btn gold" data-close>เสร็จสิ้น</button></div>`);
+ const bs=$('#sheet').querySelectorAll('.sw');bs.forEach(b=>b.onclick=()=>{pal=b.dataset.p;try{localStorage.setItem(KEY+'-pal',pal)}catch(e){}paint();bs.forEach(x=>x.classList.toggle('on',x===b))})}
+$('#pal').innerHTML=ic('palette');$('#pal').onclick=openPal;
 // 3D tilt on hover
 $('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-4px)`});
 $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
