@@ -125,9 +125,10 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 </header>
 <div class="bar">
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="ค้นหาชื่อ ชื่อเล่น หรือไอจี" aria-label="ค้นหา"></div>
-<div class="tabs"><button class="btn tab on" data-f="all">รวมALL</button><button class="btn tab" data-f="fav">คนโปรด</button></div>
+<div class="tabs"><button class="btn tab on" data-f="all">ALLรวม</button><button class="btn tab" data-f="fav">คนโปรด</button></div>
 <button class="btn gold" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มเพื่อน</button>
-<button class="btn gold" id="gbtn" type="button">🎃 กดเข้าเกมตรงนี้คั้ปป</button>
+<button class="btn gold" id="gbtn" type="button">🎃 Joinเกม</button>
+<button class="btn" id="pbtn" type="button">🎡 เจ้าสู่โปร์ของเพื่อนๆ</button>
 </div>
 <div class="grid" id="grid"></div>
 </div>
@@ -225,7 +226,7 @@ const api=(path,opt)=>fetch(CONFIG.supabaseUrl.trim().replace(/\/(rest\/v1\/?)?$
 const run=(p,msg)=>{pend++;p.catch(()=>toast(msg)).finally(()=>pend--)};
 function sync(c){save();if(!REMOTE)return;const {id,...data}=c;run(ensure().then(()=>api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify([{id,data}])})),'บันทึกลงฐานข้อมูลไม่สำเร็จ')}
 function unsync(id){save();if(!REMOTE)return;run(ensure().then(()=>api('?id=eq.'+id,{method:'DELETE'})),'ลบจากฐานข้อมูลไม่สำเร็จ')}
-function pull(){if(!REMOTE||pend||$('#m').classList.contains('open'))return;ensure().then(()=>api('?select=id,data&id=lt.'+GBASE+'&order=id')).then(r=>r.json()).then(rows=>{if($('#m').classList.contains('open'))return;list=rows.filter(x=>!(x.data&&(x.data.__g||x.data.__m))).map(x=>({...x.data,id:x.id}));save();render()}).catch(()=>toast('เชื่อมต่อฐานข้อมูลไม่ได้'))}
+function pull(){if(!REMOTE||pend||$('#m').classList.contains('open'))return;ensure().then(()=>api('?select=id,data&or=(id.lt.'+GBASE+',id.gte.'+PBASE+')&order=id')).then(r=>r.json()).then(rows=>{if($('#m').classList.contains('open'))return;list=(()=>{const ov={};rows.forEach(x=>{if(x.data&&x.data.__p)ov[x.data.of]=x.data});return rows.filter(x=>!(x.data&&(x.data.__g||x.data.__m||x.data.__p))).map(x=>{const o=ov[x.id]||{},m={...x.data,id:x.id};PF.forEach(k=>{if(k in o)m[k]=o[k]});return m})})();save();render()}).catch(()=>toast('เชื่อมต่อฐานข้อมูลไม่ได้'))}
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initial=n=>(n.trim()[0]||'?').toUpperCase();
 function avatar(c){return `<div class="av"><div style="${c.photo?`background-image:url(${c.photo})`:''}">${c.photo?'':esc(initial(c.name))}</div></div>`}
@@ -272,14 +273,15 @@ function openDetail(c){
  const d=(n,v)=>v?`<div class="det">${ic(n)}<span>${esc(v)}</span></div>`:'';
  openModal(`<div style="text-align:center">${avatar(c)}<h2 style="margin:0">${esc(c.name)}</h2><div class="nick">${c.nick?'“'+esc(c.nick)+'”':''}</div></div><div style="margin-top:14px">${d('quote',c.motto)}${d('ig',c.ig?'@'+c.ig:'')}${d('mail',c.email)}${d('cake',c.bday)}${d('note',c.note)}${songBlock(c)}</div>
  <div class="mbx" id="mbx"></div>
- ${isOwner()?`<div class="row"><button class="btn" id="del">${ic('trash')}ลบ</button><button class="btn gold" id="ed">${ic('edit')}แก้ไข</button></div>`:'<div class="row"><button class="btn" data-close>ปิด</button></div>'}`);
+ ${isOwner()?`<div class="row"><button class="btn" id="del">${ic('trash')}ลบ</button><button class="btn gold" id="ed">${ic('edit')}แก้ไข</button></div>`:(SELF!=null&&String(SELF)===String(c.id)?'<div class="row"><button class="btn" data-close>ปิด</button><button class="btn gold" id="ed">'+ic('edit')+'แก้ไขโปรไฟล์ฉัน</button></div>':'<div class="row"><button class="btn" data-close>ปิด</button></div>')}`);
  mrender(c);if(mok(c))mload(c.id).then(()=>mrender(c,1));
+ if(!isOwner()&&$('#ed'))$('#ed').onclick=()=>openForm(c);
  if(!isOwner())return;let armed=false;
  $('#del').onclick=e=>{if(!armed){armed=true;e.currentTarget.style.color='var(--danger)';e.currentTarget.style.borderColor='var(--danger)';e.currentTarget.lastChild.textContent='ยืนยันลบ?';return}
   list=list.filter(x=>x.id!==c.id);unsync(c.id);closeModal();render();toast('ลบรายชื่อแล้ว')};
  $('#ed').onclick=()=>openForm(c);
 }
-function openForm(c){if(!isOwner())return;
+function openForm(c){if(!isOwner()&&!(c&&SELF!=null&&String(SELF)===String(c.id)))return;
  editing=c;photo=c?c.photo:'';c=c||{};
  const f=(id,l,v,t)=>`<label for="${id}">${l}</label><input id="${id}" type="${t||'text'}" value="${esc(v)}">`;
  openModal(`<h2>${editing?'แก้ไขโปรไฟล์':'เพิ่มเพื่อนใหม่'}</h2>
@@ -295,7 +297,7 @@ function openForm(c){if(!isOwner())return;
   const name=$('#fn').value.trim();if(!name){$('#fn').style.borderColor='var(--danger)';$('#fn').focus();toast('กรุณากรอกชื่อ');return}
   const data={name,nick:$('#fk').value.trim(),ig:$('#fi').value.trim().replace(/^@/,''),motto:$('#fm').value.trim(),song:$('#fs').value.trim(),songUrl:$('#fu').value.trim(),email:$('#fe').value.trim(),bday:$('#fb').value,note:$('#fo').value.trim(),photo};
   let t=editing;if(t)Object.assign(t,data);else{t={id:Date.now(),fav:false,...data};list.push(t)}
-  sync(t);closeModal();render();toast(editing?'บันทึกการแก้ไขแล้ว':'เพิ่มเพื่อนแล้ว')};
+  psync(t);closeModal();render();toast(editing?'บันทึกการแก้ไขแล้ว':'เพิ่มเพื่อนแล้ว')};
 }
 $('#add').onclick=()=>openForm(null);
 function applyMode(){const o=isOwner(),l=$('#lock');$('#add').style.display=o?'':'none';l.style.display=REMOTE?'grid':'none';l.innerHTML=ic(o?'unlock':'lock');l.title=o?'ออกจากระบบเจ้าของ':'เข้าสู่ระบบเจ้าของ';render()}
@@ -312,6 +314,38 @@ $('#pal').innerHTML=ic('palette');$('#pal').onclick=openPal;
 // 3D tilt on hover
 $('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-4px)`});
 $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+// ===== PROFILE: เข้าสู่ระบบโปรไฟล์เพื่อแก้ไขข้อมูลตัวเอง =====
+const PBASE=3e14,PF=['name','nick','ig','motto','song','songUrl','email','bday','note','photo'];
+let SELF=null;try{SELF=sessionStorage.getItem(KEY+'-self')}catch(e){}
+const pnorm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+function pdel(id){if(!REMOTE)return;pend++;ensure().then(()=>api('?id=eq.'+(PBASE+Number(id)),{method:'DELETE'})).catch(()=>{}).finally(()=>pend--)}
+function psync(t){if(isOwner()){sync(t);pdel(t.id);return}
+ save();if(!REMOTE)return;const d={__p:1,of:t.id,t:Date.now()};PF.forEach(k=>d[k]=t[k]||'');
+ run(ensure().then(()=>api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify([{id:PBASE+Number(t.id),data:d}])})),'บันทึกโปรไฟล์ลงฐานข้อมูลไม่สำเร็จ')}
+function openPLogin(signup){
+ if(SELF!=null){const c=list.find(x=>String(x.id)===String(SELF));if(c){
+  openModal(`<h2>โปรไฟล์ของฉัน</h2><div style="text-align:center">${avatar(c)}<div style="margin:8px 0 16px">${esc(c.name)}</div></div><div class="row"><button class="btn" id="plo" type="button">ออกจากระบบ</button><button class="btn gold" id="ple" type="button">แก้ไขโปรไฟล์</button></div>`);
+  $('#plo').onclick=()=>{SELF=null;try{sessionStorage.removeItem(KEY+'-self')}catch(e){}closeModal();toast('ออกจากระบบโปรไฟล์แล้ว')};
+  $('#ple').onclick=()=>openForm(c);return}}
+ openModal(`<h2>${signup?'สร้างรหัสโปรไฟล์':'เข้าสู่ระบบโปรไฟล์'}</h2>
+<label for="pn">ชื่อ-นามสกุลจริง (ตรงกับในสมุดรายชื่อ)</label><input id="pn" autocomplete="name">
+<label for="pp">รหัสผ่าน</label><input id="pp" type="password" autocomplete="${signup?'new-password':'current-password'}">
+${signup?'<label for="pp2">ยืนยันรหัสผ่าน</label><input id="pp2" type="password" autocomplete="new-password">':''}
+<div class="gerr" id="pe" role="alert"></div>
+<div class="row"><button class="btn" id="psw" type="button">${signup?'มีรหัสแล้ว':'ยังไม่มีรหัส สร้างรหัส'}</button><button class="btn gold" id="pgo" type="button">${signup?'สร้างและเข้าสู่ระบบ':'เข้าสู่ระบบ'}</button></div>`);
+ $('#psw').onclick=()=>openPLogin(!signup);
+ const go=async()=>{const n=pnorm($('#pn').value),p=$('#pp').value,e=$('#pe');e.textContent='';
+  const c=list.find(x=>pnorm(x.name)===n);
+  if(!n||!c){e.textContent='ไม่พบชื่อนี้ในสมุดรายชื่อ พิมพ์ชื่อ-นามสกุลให้ตรงกัน';return}
+  if(p.length<4){e.textContent='รหัสผ่านต้องมีอย่างน้อย 4 ตัว';return}
+  const r=await mverify(c,p);if(r===null)return;
+  if(signup){if(r!=='none'){e.textContent='ชื่อนี้มีรหัสแล้ว กด "มีรหัสแล้ว" เพื่อเข้าสู่ระบบ';return}
+   if(p!==$('#pp2').value){e.textContent='รหัสผ่านสองช่องไม่ตรงกัน';return}
+   const u=gu(c.id);u.npc=false;u.hash=await ghash(p);if(u.energy<25)u.energy=25;u.t=Date.now();gsave(c.id)}
+  else{if(r==='none'){e.textContent='ชื่อนี้ยังไม่มีรหัส กด "ยังไม่มีรหัส สร้างรหัส"';return}if(!r){e.textContent='รหัสผ่านไม่ถูกต้อง';return}}
+  SELF=String(c.id);try{sessionStorage.setItem(KEY+'-self',SELF)}catch(x){}closeModal();toast('ยินดีต้อนรับ '+(c.nick||c.name));openDetail(c)};
+ $('#pgo').onclick=go;$('#pp').onkeydown=e=>{if(e.key==='Enter'&&!signup)go()};$('#pn').focus()}
+$('#pbtn').onclick=()=>openPLogin(false);
 // ===== MESSAGES: ฝากบอก (ไม่ระบุชื่อผู้ส่ง) =====
 const MBASE=2e14,MKEY=KEY+'-msg',MMAX=200;
 let MS=[];try{MS=JSON.parse(localStorage.getItem(MKEY))||[]}catch(e){}
@@ -319,7 +353,7 @@ const msave=()=>{try{localStorage.setItem(MKEY,JSON.stringify(MS))}catch(e){}};
 const mfor=id=>MS.filter(m=>String(m.to)===String(id)).sort((a,b)=>b.t-a.t);
 function mago(t){const s=(Date.now()-t)/1000;return s<60?'เมื่อสักครู่':s<3600?Math.floor(s/60)+' นาทีที่แล้ว':s<86400?Math.floor(s/3600)+' ชั่วโมงที่แล้ว':new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}
 const MU=new Set();
-const mok=c=>MU.has(String(c.id))||(G.cur!=null&&String(G.cur)===String(c.id));
+const mok=c=>MU.has(String(c.id))||(SELF!=null&&String(SELF)===String(c.id))||(G.cur!=null&&String(G.cur)===String(c.id));
 function mload(id){if(!REMOTE)return Promise.resolve();
  return ensure().then(()=>api('?select=id,data&id=gte.'+MBASE+'&data->>to=eq.'+id)).then(r=>r.json()).then(rows=>{MS=MS.filter(m=>String(m.to)!==String(id)).concat(rows.map(x=>({...x.data,id:x.id})));msave()}).catch(()=>{})}
 async function mverify(c,p){if(REMOTE){try{const r=await api('?select=id,data&id=eq.'+(GBASE+Number(c.id)));const x=(await r.json())[0],o=G.db[c.id];if(x&&(!o||(x.data.rev||0)>=(o.rev||0)))G.db[c.id]=x.data}catch(e){toast('เชื่อมต่อฐานข้อมูลไม่ได้');return null}}
