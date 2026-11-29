@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Noppadon · รายชื่อพวกเรา5/3</title>
+<title>Maison de Contacts · สมุดรายชื่อ</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Prompt:wght@300;400;500&display=swap">
 <style>
 :root{--g1:#b8923f;--g2:#f0d58f;--bg:#150f10;--bg2:#1f1517;--card:#251a1c;--gold:#d8b76b;--gold2:#f2dca0;--ivory:#f4ecd9;--mute:#a89a86;--line:color-mix(in srgb,var(--gold) 22%,transparent);--danger:#d9726a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -107,6 +107,10 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 .gav{display:inline-grid;place-items:center;border-radius:50%;background:var(--bg2) center/cover no-repeat;border:2px solid var(--gold);color:var(--gold);font-weight:500;flex:none;overflow:hidden}
 .gph{display:flex;align-items:center;gap:14px;margin:12px 0 4px}.gph .gav{width:72px;height:72px;font-size:28px;cursor:pointer}
 #gme{display:flex;align-items:center;gap:10px}
+.mbx{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.mh{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--gold)}.mh svg{width:18px;height:18px}.mh span{margin-left:auto}
+.mbx textarea{resize:none}.ml{margin:12px 0;display:flex;flex-direction:column;gap:8px;max-height:200px;overflow:auto}
+.mi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.mx{background:none;border:0;color:var(--danger);cursor:pointer;padding:0 2px;vertical-align:middle}.mx svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -160,7 +164,7 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 // ===== ตั้งค่าแก้ไขได้ที่นี่ =====
 const CONFIG={
   title:'Little Memories',
-  subtitle:'รายชือห้อง5/3',
+  subtitle:'สูสิมาหาไอจีผู้สาวเเม่นบ่สุมนิ',
   storageKey:'maison-contacts-v1',
   defaultPalette:'gold',   // สีเริ่มต้น: gold, rose, emerald, royal, ocean, silver
   // ฐานข้อมูล Supabase: ใส่ 2 ค่านี้เพื่อให้ทุกเครื่องเห็นรายชื่อเดียวกัน (เว้นว่าง = เก็บในเบราว์เซอร์เครื่องเดียว)
@@ -221,7 +225,7 @@ const api=(path,opt)=>fetch(CONFIG.supabaseUrl.trim().replace(/\/(rest\/v1\/?)?$
 const run=(p,msg)=>{pend++;p.catch(()=>toast(msg)).finally(()=>pend--)};
 function sync(c){save();if(!REMOTE)return;const {id,...data}=c;run(ensure().then(()=>api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify([{id,data}])})),'บันทึกลงฐานข้อมูลไม่สำเร็จ')}
 function unsync(id){save();if(!REMOTE)return;run(ensure().then(()=>api('?id=eq.'+id,{method:'DELETE'})),'ลบจากฐานข้อมูลไม่สำเร็จ')}
-function pull(){if(!REMOTE||pend||$('#m').classList.contains('open'))return;ensure().then(()=>api('?select=id,data&order=id')).then(r=>r.json()).then(rows=>{if($('#m').classList.contains('open'))return;list=rows.filter(x=>!(x.data&&x.data.__g)).map(x=>({...x.data,id:x.id}));save();render()}).catch(()=>toast('เชื่อมต่อฐานข้อมูลไม่ได้'))}
+function pull(){if(!REMOTE||pend||$('#m').classList.contains('open'))return;ensure().then(()=>api('?select=id,data&id=lt.'+GBASE+'&order=id')).then(r=>r.json()).then(rows=>{if($('#m').classList.contains('open'))return;list=rows.filter(x=>!(x.data&&(x.data.__g||x.data.__m))).map(x=>({...x.data,id:x.id}));save();render()}).catch(()=>toast('เชื่อมต่อฐานข้อมูลไม่ได้'))}
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initial=n=>(n.trim()[0]||'?').toUpperCase();
 function avatar(c){return `<div class="av"><div style="${c.photo?`background-image:url(${c.photo})`:''}">${c.photo?'':esc(initial(c.name))}</div></div>`}
@@ -267,7 +271,9 @@ function songBlock(c){if(!c.song&&!c.songUrl)return'';const e=embed(c.songUrl);
 function openDetail(c){
  const d=(n,v)=>v?`<div class="det">${ic(n)}<span>${esc(v)}</span></div>`:'';
  openModal(`<div style="text-align:center">${avatar(c)}<h2 style="margin:0">${esc(c.name)}</h2><div class="nick">${c.nick?'“'+esc(c.nick)+'”':''}</div></div><div style="margin-top:14px">${d('quote',c.motto)}${d('ig',c.ig?'@'+c.ig:'')}${d('mail',c.email)}${d('cake',c.bday)}${d('note',c.note)}${songBlock(c)}</div>
+ <div class="mbx" id="mbx"></div>
  ${isOwner()?`<div class="row"><button class="btn" id="del">${ic('trash')}ลบ</button><button class="btn gold" id="ed">${ic('edit')}แก้ไข</button></div>`:'<div class="row"><button class="btn" data-close>ปิด</button></div>'}`);
+ mrender(c);if(mok(c))mload(c.id).then(()=>mrender(c,1));
  if(!isOwner())return;let armed=false;
  $('#del').onclick=e=>{if(!armed){armed=true;e.currentTarget.style.color='var(--danger)';e.currentTarget.style.borderColor='var(--danger)';e.currentTarget.lastChild.textContent='ยืนยันลบ?';return}
   list=list.filter(x=>x.id!==c.id);unsync(c.id);closeModal();render();toast('ลบรายชื่อแล้ว')};
@@ -306,6 +312,42 @@ $('#pal').innerHTML=ic('palette');$('#pal').onclick=openPal;
 // 3D tilt on hover
 $('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-4px)`});
 $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+// ===== MESSAGES: ฝากบอก (ไม่ระบุชื่อผู้ส่ง) =====
+const MBASE=2e14,MKEY=KEY+'-msg',MMAX=200;
+let MS=[];try{MS=JSON.parse(localStorage.getItem(MKEY))||[]}catch(e){}
+const msave=()=>{try{localStorage.setItem(MKEY,JSON.stringify(MS))}catch(e){}};
+const mfor=id=>MS.filter(m=>String(m.to)===String(id)).sort((a,b)=>b.t-a.t);
+function mago(t){const s=(Date.now()-t)/1000;return s<60?'เมื่อสักครู่':s<3600?Math.floor(s/60)+' นาทีที่แล้ว':s<86400?Math.floor(s/3600)+' ชั่วโมงที่แล้ว':new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}
+const MU=new Set();
+const mok=c=>MU.has(String(c.id))||(G.cur!=null&&String(G.cur)===String(c.id));
+function mload(id){if(!REMOTE)return Promise.resolve();
+ return ensure().then(()=>api('?select=id,data&id=gte.'+MBASE+'&data->>to=eq.'+id)).then(r=>r.json()).then(rows=>{MS=MS.filter(m=>String(m.to)!==String(id)).concat(rows.map(x=>({...x.data,id:x.id})));msave()}).catch(()=>{})}
+async function mverify(c,p){if(REMOTE){try{const r=await api('?select=id,data&id=eq.'+(GBASE+Number(c.id)));const x=(await r.json())[0],o=G.db[c.id];if(x&&(!o||(x.data.rev||0)>=(o.rev||0)))G.db[c.id]=x.data}catch(e){toast('เชื่อมต่อฐานข้อมูลไม่ได้');return null}}
+ const u=G.db[c.id];if(!u||!u.hash)return'none';return u.hash===await ghash(p)}
+function mrender(c,keep){const el=$('#mbx');if(!el)return;if(keep&&el.dataset.c!==String(c.id))return;
+ const old=keep&&$('#mtx')?$('#mtx').value:'',ok=mok(c),l=ok?mfor(c.id):[];el.dataset.c=c.id;
+ el.innerHTML=`<div class="mh">${ic('chat')}<b>ฝากบอก</b><span class="gmute">ไม่ระบุชื่อผู้ส่ง</span></div>
+<textarea id="mtx" rows="2" maxlength="${MMAX}" placeholder="พิมพ์ข้อความที่อยากฝากบอก..." aria-label="ข้อความฝากบอก"></textarea>
+<div class="row" style="margin-top:8px"><span class="gmute" id="mcn">0/${MMAX}</span><button class="btn gold" id="msd" type="button">ส่งข้อความ</button></div>
+<div class="ml" id="mlk">${ok?(l.length?l.map(m=>`<div class="mi"><div>${esc(m.text)}</div><div class="gmute">${mago(m.t)} <button class="mx" data-d="${m.id}" type="button" aria-label="ลบข้อความ">${ic('trash')}</button></div></div>`).join(''):'<div class="gmute">ยังไม่มีข้อความถึงคุณ</div>'):''}</div>
+${ok?'<button class="btn" id="mlo" type="button">🔒 ล็อกข้อความ</button>':`<button class="btn" id="mun" type="button">🔒 ฉันคือ ${esc(c.nick||c.name)} อ่านข้อความของฉัน</button>`}`;
+ const tx=$('#mtx');tx.value=old;$('#mcn').textContent=old.length+'/'+MMAX;tx.oninput=()=>$('#mcn').textContent=tx.value.length+'/'+MMAX;
+ $('#msd').onclick=()=>{const text=tx.value.trim();if(!text){toast('พิมพ์ข้อความก่อนส่ง');return}
+  let last=0;try{last=+localStorage.getItem(MKEY+'-t')||0}catch(e){}
+  if(Date.now()-last<20000){toast('ส่งถี่เกินไป รอสักครู่');return}
+  const m={id:MBASE+Date.now()*10+Math.floor(Math.random()*10),to:c.id,text:text.slice(0,MMAX),t:Date.now()};
+  MS.push(m);msave();try{localStorage.setItem(MKEY+'-t',Date.now())}catch(e){}
+  if(REMOTE){pend++;ensure().then(()=>api('',{method:'POST',body:JSON.stringify([{id:m.id,data:{__m:1,to:c.id,text:m.text,t:m.t}}])})).catch(()=>toast('ส่งข้อความไม่สำเร็จ')).finally(()=>pend--)}
+  toast('ฝากบอกแล้ว');mrender(c)};
+ if($('#mun'))$('#mun').onclick=()=>{$('#mun').hidden=true;$('#mlk').innerHTML=`<div class="gmute">ใส่รหัสผ่านที่สร้างไว้ในเกม เพื่อยืนยันว่าเป็นเจ้าของโปรไฟล์นี้</div><input id="mpw" type="password" autocomplete="current-password" aria-label="รหัสผ่าน" style="margin:8px 0"><div class="gerr" id="mer" role="alert"></div><button class="btn gold" id="mgo" type="button">ปลดล็อก</button>`;$('#mpw').focus();
+  const go=async()=>{const r=await mverify(c,$('#mpw').value);if(r===null)return;
+   if(r==='none'){$('#mer').textContent='ยังไม่ได้สร้างรหัสในเกม กดปุ่ม 🎮 เล่นเกม แล้วเลือก "สร้างรหัสใหม่" ก่อน';return}
+   if(!r){$('#mer').textContent='รหัสผ่านไม่ถูกต้อง';return}
+   MU.add(String(c.id));await mload(c.id);mrender(c,1)};
+  $('#mgo').onclick=go;$('#mpw').onkeydown=e=>{if(e.key==='Enter')go()}};
+ if($('#mlo'))$('#mlo').onclick=()=>{MU.delete(String(c.id));mrender(c,1)};
+ el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const id=+b.dataset.d;MS=MS.filter(x=>x.id!==id);msave();
+  if(REMOTE)run(ensure().then(()=>api('?id=eq.'+id,{method:'DELETE'})),'ลบข้อความไม่สำเร็จ');mrender(c,1)})}
 // ===== GAME: Little Village =====
 const GBASE=1e14,GVIL=["หมู่บ้านไม้","หมู่บ้านหิน","หมู่บ้านทะเลทราย","หมู่บ้านน้ำแข็ง","หมู่บ้านปราสาท"],GBL=[["🏠","บ้าน"],["⛲","น้ำพุ"],["🌾","ฟาร์ม"],["🗼","หอคอย"],["🏰","ปราสาท"]];
 const GSY={coin:"🪙",ham:"🔨",shd:"🛡️",pig:"🐷",en:"⚡"},GW=[["coin",36],["ham",16],["shd",16],["pig",16],["en",16]],GMAXE=50,GREG=60000,GMAXL=3;
@@ -318,7 +360,7 @@ function gsave(...ids){try{localStorage.setItem(KEY+'-game',JSON.stringify(G.db)
  if(!REMOTE)return;ids.forEach(id=>{const u=gu(id);u.rev=(u.rev||0)+1;const d={__g:1,...u};
   pend++;ensure().then(()=>api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify([{id:GBASE+Number(id),data:d}])})).catch(()=>{if(!G.warned){G.warned=true;toast('บันทึกเกมลงฐานข้อมูลไม่ได้ (เก็บในเครื่องนี้ก่อน)')}}).finally(()=>pend--)})}
 function gpull(){if(!REMOTE||!$('#gm').classList.contains('on')||G.busy)return Promise.resolve();
- return ensure().then(()=>api('?select=id,data&id=gte.'+GBASE)).then(r=>r.json()).then(rows=>{rows.forEach(x=>{const k=String(x.id-GBASE),o=G.db[k];if(!o||(x.data.rev||0)>(o.rev||0))G.db[k]=x.data});try{localStorage.setItem(KEY+'-game',JSON.stringify(G.db))}catch(e){}G.cur?grender():gfill()}).catch(()=>{})}
+ return ensure().then(()=>api('?select=id,data&id=gte.'+GBASE+'&id=lt.'+MBASE)).then(r=>r.json()).then(rows=>{rows.forEach(x=>{const k=String(x.id-GBASE),o=G.db[k];if(!o||(x.data.rev||0)>(o.rev||0))G.db[k]=x.data});try{localStorage.setItem(KEY+'-game',JSON.stringify(G.db))}catch(e){}G.cur?grender():gfill()}).catch(()=>{})}
 function gfill(){const reg=G.mode==='login';const o=list.filter(c=>{const u=G.db[c.id];return reg?!!(u&&u.hash):!(u&&u.hash)});
  $('#gwho').innerHTML=o.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
  gpreview();$('#gerr').textContent=o.length?'':(reg?'ยังไม่มีใครสร้างรหัส กด "สร้างรหัสใหม่"':'ทุกคนสร้างรหัสแล้ว กด "มีรหัสแล้ว"')}
