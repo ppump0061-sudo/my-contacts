@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OAK · รายชื่อพวกเรา5/3</title>
+<title>Noppadon · รายชื่อพวกเรา5/3</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Prompt:wght@300;400;500&display=swap">
 <style>
 :root{--g1:#b8923f;--g2:#f0d58f;--bg:#150f10;--bg2:#1f1517;--card:#251a1c;--gold:#d8b76b;--gold2:#f2dca0;--ivory:#f4ecd9;--mute:#a89a86;--line:color-mix(in srgb,var(--gold) 22%,transparent);--danger:#d9726a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -84,6 +84,29 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .theme{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gm{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}.gm.on{display:block}
+.gm [hidden]{display:none!important}
+.gw{max-width:720px;margin:0 auto;padding:20px 16px 70px}
+.grow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.gm h2{font-family:'Cormorant Garamond','Prompt',serif;font-size:30px;margin:0;color:var(--gold);letter-spacing:.04em}
+.gc{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0}
+.gm select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--ivory);padding:12px 14px;border-radius:14px;font:inherit;margin:4px 0}
+.gm label{display:block;color:var(--mute);font-size:13px;margin-top:8px}
+.gst{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.gmute{color:var(--mute);font-size:13px}.gerr{color:var(--danger);min-height:20px;font-size:14px}
+.greels{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.greel{width:88px;height:88px;border-radius:18px;border:1.5px solid var(--gold);background:var(--bg2);display:grid;place-items:center;font-size:2.8rem}
+.greel.sp{animation:gb .12s linear infinite}@keyframes gb{50%{transform:translateY(-6px);opacity:.6}}
+.gmul{display:flex;gap:6px;justify-content:center;margin-bottom:10px}.gmul .btn{padding:6px 14px}
+.gbar{height:8px;border-radius:9px;background:color-mix(in srgb,var(--gold) 15%,transparent);overflow:hidden;margin:8px 0}.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-top:10px}
+.gb{border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;background:var(--bg2);display:flex;flex-direction:column;gap:4px;align-items:center}.gb.x{border-color:var(--danger)}.gb .e{font-size:2rem}
+.gdig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.gdig .btn{height:62px;font-size:1.5rem;justify-content:center;padding:0}
+.glog{max-height:150px;overflow:auto;font-size:13px;color:var(--mute)}.glog div{padding:3px 0;border-bottom:1px dashed var(--line)}
+@media (prefers-reduced-motion:reduce){.greel.sp{animation:none}}
+.gav{display:inline-grid;place-items:center;border-radius:50%;background:var(--bg2) center/cover no-repeat;border:2px solid var(--gold);color:var(--gold);font-weight:500;flex:none;overflow:hidden}
+.gph{display:flex;align-items:center;gap:14px;margin:12px 0 4px}.gph .gav{width:72px;height:72px;font-size:28px;cursor:pointer}
+#gme{display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
@@ -100,9 +123,35 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="ค้นหาชื่อ ชื่อเล่น หรือไอจี" aria-label="ค้นหา"></div>
 <div class="tabs"><button class="btn tab on" data-f="all">ทั้งหมด</button><button class="btn tab" data-f="fav">รายการโปรด</button></div>
 <button class="btn gold" id="add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มเพื่อน</button>
+<button class="btn gold" id="gbtn" type="button">🎮 เล่นเกม</button>
 </div>
 <div class="grid" id="grid"></div>
 </div>
+
+<div class="gm" id="gm"><div class="gw">
+<div class="grow"><button class="btn" id="gback" type="button">← กลับหน้ารายชื่อ</button><h2>Little Village</h2></div>
+<section class="gc" id="gauth">
+<div class="grow"><b id="gat">เข้าสู่ระบบเกม</b><button class="btn" id="gsw" type="button">สร้างรหัสใหม่</button></div>
+<label for="gwho">เลือกชื่อของคุณ</label><select id="gwho"></select>
+<div class="gph" id="gph" hidden><div class="gav" id="gpv" role="button" tabindex="0" aria-label="เลือกรูปโปรไฟล์"></div><div><button class="btn" id="gpick" type="button">เลือกรูปโปรไฟล์</button><div class="gmute" style="margin-top:4px">ไม่ใส่ก็ได้ ใช้ตัวอักษรแทน</div></div><input id="gfile" type="file" accept="image/*" hidden></div>
+<label for="gpw">รหัสผ่าน</label><input id="gpw" type="password" autocomplete="current-password">
+<input id="gpw2" type="password" placeholder="ยืนยันรหัสผ่าน" autocomplete="new-password" style="margin-top:8px" hidden>
+<div class="gerr" id="gerr" role="alert"></div>
+<button class="btn gold" id="gok" type="button">เข้าสู่ระบบ</button>
+</section>
+<div id="ggame" hidden>
+<div class="gc"><div class="grow"><b id="gme"></b><button class="btn" id="gout" type="button">ออกจากระบบเกม</button></div>
+<div class="gst"><span>🪙 <b id="gco"></b></span><span>⚡ <b id="gen"></b>/50</span><span>🔨 <b id="gha"></b></span><span>🛡️ <b id="gsh"></b></span><span>🐷 <b id="gpi"></b></span></div>
+<div class="gmute" id="gre"></div></div>
+<div class="gc"><div class="greels"><div class="greel" id="gr0">🎰</div><div class="greel" id="gr1">🎰</div><div class="greel" id="gr2">🎰</div></div>
+<div class="gmul" id="gmul"></div>
+<div style="text-align:center"><button class="btn gold" id="gsp" type="button" style="padding:12px 44px;font-size:17px">หมุน</button></div>
+<div id="gres" style="text-align:center;margin-top:10px;min-height:22px" role="status"></div>
+<div class="grow" style="justify-content:center;margin-top:6px"><button class="btn" id="gatk" type="button">🔨 โจมตี</button><button class="btn" id="graid" type="button">🐷 ปล้น</button></div></div>
+<div class="gc"><div class="grow"><b id="gvn"></b><span class="gmute" id="gvp"></span></div><div class="gbar"><i id="gvb"></i></div><div class="ggrid" id="gbg"></div></div>
+<div class="gc" id="gpan" hidden></div>
+<div class="gc"><b>บันทึก</b><div class="glog" id="glog"></div></div>
+</div></div></div>
 
 <div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -172,7 +221,7 @@ const api=(path,opt)=>fetch(CONFIG.supabaseUrl.trim().replace(/\/(rest\/v1\/?)?$
 const run=(p,msg)=>{pend++;p.catch(()=>toast(msg)).finally(()=>pend--)};
 function sync(c){save();if(!REMOTE)return;const {id,...data}=c;run(ensure().then(()=>api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify([{id,data}])})),'บันทึกลงฐานข้อมูลไม่สำเร็จ')}
 function unsync(id){save();if(!REMOTE)return;run(ensure().then(()=>api('?id=eq.'+id,{method:'DELETE'})),'ลบจากฐานข้อมูลไม่สำเร็จ')}
-function pull(){if(!REMOTE||pend||$('#m').classList.contains('open'))return;ensure().then(()=>api('?select=id,data&order=id')).then(r=>r.json()).then(rows=>{if($('#m').classList.contains('open'))return;list=rows.map(x=>({...x.data,id:x.id}));save();render()}).catch(()=>toast('เชื่อมต่อฐานข้อมูลไม่ได้'))}
+function pull(){if(!REMOTE||pend||$('#m').classList.contains('open'))return;ensure().then(()=>api('?select=id,data&order=id')).then(r=>r.json()).then(rows=>{if($('#m').classList.contains('open'))return;list=rows.filter(x=>!(x.data&&x.data.__g)).map(x=>({...x.data,id:x.id}));save();render()}).catch(()=>toast('เชื่อมต่อฐานข้อมูลไม่ได้'))}
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const initial=n=>(n.trim()[0]||'?').toUpperCase();
 function avatar(c){return `<div class="av"><div style="${c.photo?`background-image:url(${c.photo})`:''}">${c.photo?'':esc(initial(c.name))}</div></div>`}
@@ -257,6 +306,98 @@ $('#pal').innerHTML=ic('palette');$('#pal').onclick=openPal;
 // 3D tilt on hover
 $('#grid').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-4px)`});
 $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+// ===== GAME: Little Village =====
+const GBASE=1e14,GVIL=["หมู่บ้านไม้","หมู่บ้านหิน","หมู่บ้านทะเลทราย","หมู่บ้านน้ำแข็ง","หมู่บ้านปราสาท"],GBL=[["🏠","บ้าน"],["⛲","น้ำพุ"],["🌾","ฟาร์ม"],["🗼","หอคอย"],["🏰","ปราสาท"]];
+const GSY={coin:"🪙",ham:"🔨",shd:"🛡️",pig:"🐷",en:"⚡"},GW=[["coin",36],["ham",16],["shd",16],["pig",16],["en",16]],GMAXE=50,GREG=60000,GMAXL=3;
+const G={db:{},cur:null,mult:1,busy:false,mode:'login',warned:false};
+try{G.db=JSON.parse(localStorage.getItem(KEY+'-game'))||{}}catch(e){}
+const gcost=(v,l)=>Math.round(60*(v+1)*(v+1)*(l+1));
+const gname=id=>{const c=list.find(x=>String(x.id)===String(id));return c?c.name:'ผู้เล่น'};
+function gu(id){id=String(id);return G.db[id]||(G.db[id]={id,npc:true,hash:null,coins:300,energy:0,t:Date.now(),ham:0,shd:1,pig:0,v:0,b:[1,1,0,0,0],hp:[0,0,0,0,0],log:[],rev:0})}
+function gsave(...ids){try{localStorage.setItem(KEY+'-game',JSON.stringify(G.db))}catch(e){}
+ if(!REMOTE)return;ids.forEach(id=>{const u=gu(id);u.rev=(u.rev||0)+1;const d={__g:1,...u};
+  pend++;ensure().then(()=>api('',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify([{id:GBASE+Number(id),data:d}])})).catch(()=>{if(!G.warned){G.warned=true;toast('บันทึกเกมลงฐานข้อมูลไม่ได้ (เก็บในเครื่องนี้ก่อน)')}}).finally(()=>pend--)})}
+function gpull(){if(!REMOTE||!$('#gm').classList.contains('on')||G.busy)return Promise.resolve();
+ return ensure().then(()=>api('?select=id,data&id=gte.'+GBASE)).then(r=>r.json()).then(rows=>{rows.forEach(x=>{const k=String(x.id-GBASE),o=G.db[k];if(!o||(x.data.rev||0)>(o.rev||0))G.db[k]=x.data});try{localStorage.setItem(KEY+'-game',JSON.stringify(G.db))}catch(e){}G.cur?grender():gfill()}).catch(()=>{})}
+function gfill(){const reg=G.mode==='login';const o=list.filter(c=>{const u=G.db[c.id];return reg?!!(u&&u.hash):!(u&&u.hash)});
+ $('#gwho').innerHTML=o.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+ gpreview();$('#gerr').textContent=o.length?'':(reg?'ยังไม่มีใครสร้างรหัส กด "สร้างรหัสใหม่"':'ทุกคนสร้างรหัสแล้ว กด "มีรหัสแล้ว"')}
+function gmode(m){G.mode=m;$('#gat').textContent=m==='login'?'เข้าสู่ระบบเกม':'สร้างรหัสผ่านของคุณ';$('#gok').textContent=m==='login'?'เข้าสู่ระบบ':'สร้างบัญชี';$('#gsw').textContent=m==='login'?'สร้างรหัสใหม่':'มีรหัสแล้ว';$('#gpw2').hidden=m==='login';$('#gph').hidden=m==='login';gfill()}
+async function ghash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('lv:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of s)h=(h*33)^c.charCodeAt(0);return'f'+(h>>>0)}}
+$('#gbtn').onclick=()=>{$('#gm').classList.add('on');document.body.style.overflow='hidden';gmode('login');gpull();try{const c=sessionStorage.getItem(KEY+'-gcur');if(c&&G.db[c]&&G.db[c].hash){G.cur=c;gstart()}}catch(e){}};
+$('#gback').onclick=()=>{$('#gm').classList.remove('on');document.body.style.overflow=''};
+G.photo='';
+function gav(id,z){z=z||40;const u=G.db[id],c=list.find(x=>String(x.id)===String(id))||{},p=(u&&u.photo)||c.photo,n=((c.name||'?').trim()[0]||'?').toUpperCase();return`<span class="gav" style="width:${z}px;height:${z}px;font-size:${Math.round(z*.42)}px;${p?`background-image:url(${p})`:''}">${p?'':esc(n)}</span>`}
+function gpreview(){const v=$('#gpv');if(!v)return;const id=$('#gwho').value,c=list.find(x=>String(x.id)===String(id))||{},p=G.photo||c.photo;v.style.backgroundImage=p?`url(${p})`:'';v.textContent=p?'':((c.name||'?').trim()[0]||'?').toUpperCase()}
+$('#gwho').onchange=()=>{G.photo='';gpreview()};
+$('#gpick').onclick=$('#gpv').onclick=()=>$('#gfile').click();
+$('#gpv').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('#gfile').click()};
+$('#gfile').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const img=new Image(),url=URL.createObjectURL(fl);
+ img.onload=()=>{const z=160,cv=document.createElement('canvas');cv.width=cv.height=z;const m=Math.min(img.width,img.height);cv.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);G.photo=cv.toDataURL('image/jpeg',.75);URL.revokeObjectURL(url);gpreview()};
+ img.onerror=()=>toast('เปิดรูปนี้ไม่ได้');img.src=url;e.target.value=''};
+$('#gsw').onclick=()=>gmode(G.mode==='login'?'signup':'login');
+$('#gok').onclick=async()=>{const id=$('#gwho').value,p=$('#gpw').value,e=$('#gerr');e.textContent='';if(!id)return;
+ if(p.length<4){e.textContent='รหัสผ่านต้องมีอย่างน้อย 4 ตัว';return}
+ if(G.mode==='signup'){if(p!==$('#gpw2').value){e.textContent='รหัสผ่านสองช่องไม่ตรงกัน';return}
+  const u=gu(id);u.npc=false;u.hash=await ghash(p);if(G.photo)u.photo=G.photo;G.photo='';if(u.energy<25)u.energy=25;u.t=Date.now();gsave(id)}
+ else if(gu(id).hash!==await ghash(p)){e.textContent='รหัสผ่านไม่ถูกต้อง';return}
+ G.cur=id;try{sessionStorage.setItem(KEY+'-gcur',id)}catch(x){}gstart()};
+$('#gout').onclick=()=>{G.cur=null;try{sessionStorage.removeItem(KEY+'-gcur')}catch(e){}$('#ggame').hidden=true;$('#gauth').hidden=false;$('#gpw').value=$('#gpw2').value='';gmode('login')};
+function gstart(){$('#gauth').hidden=true;$('#ggame').hidden=false;grender()}
+const gU=()=>gu(G.cur);
+function gsay(t){const u=gU();u.log.unshift(t);u.log.length=30}
+function grender(){const u=gU(),now=Date.now();
+ if(u.energy<GMAXE){const k=Math.floor((now-u.t)/GREG);if(k>0){u.energy=Math.min(GMAXE,u.energy+k);u.t+=k*GREG}}else u.t=now;
+ $('#gme').innerHTML=gav(u.id,44)+'<span>'+esc(gname(u.id))+'</span>';$('#gco').textContent=u.coins;$('#gen').textContent=u.energy;$('#gha').textContent=u.ham;$('#gsh').textContent=u.shd;$('#gpi').textContent=u.pig;
+ $('#gre').textContent=u.energy<GMAXE?`พลังงานเพิ่ม 1 ทุก 1 นาที (อีก ${Math.max(0,Math.ceil((GREG-(now-u.t))/1000))} วินาที)`:'พลังงานเต็ม';
+ $('#gmul').innerHTML=[1,2,5,10].map(m=>`<button type="button" class="btn ${m===G.mult?'gold':''}" data-m="${m}">x${m}</button>`).join('');
+ $('#gmul').querySelectorAll('button').forEach(b=>b.onclick=()=>{G.mult=+b.dataset.m;grender()});
+ $('#gsp').disabled=G.busy||u.energy<G.mult;$('#gatk').disabled=u.ham<1;$('#graid').disabled=u.pig<1;
+ const tot=u.b.reduce((a,b)=>a+b,0);$('#gvn').textContent=`${GVIL[u.v%GVIL.length]} (ด่าน ${u.v+1})`;$('#gvp').textContent=`${tot}/${GBL.length*GMAXL}`;$('#gvb').style.width=tot/(GBL.length*GMAXL)*100+'%';
+ $('#gbg').innerHTML=GBL.map((b,i)=>{const l=u.b[i],br=u.hp[i],c=br?Math.round(gcost(u.v,l-1)/2):gcost(u.v,l);
+  const btn=br?`<button class="btn" data-i="${i}" data-a="fix" type="button">ซ่อม 🪙${c}</button>`:l>=GMAXL?`<span class="gmute">สมบูรณ์</span>`:`<button class="btn" data-i="${i}" data-a="up" type="button">${l?'อัปเกรด':'สร้าง'} 🪙${c}</button>`;
+  return`<div class="gb ${br?'x':''}"><div class="e">${br?'🔥':l?b[0]:'▫️'}</div><div>${b[1]}</div><div class="gmute">ระดับ ${l}/${GMAXL}</div>${btn}</div>`}).join('');
+ $('#gbg').querySelectorAll('button').forEach(b=>b.onclick=()=>gbuy(+b.dataset.i,b.dataset.a));
+ $('#glog').innerHTML=u.log.map(x=>`<div>${esc(x)}</div>`).join('')}
+function gbuy(i,a){const u=gU(),fix=a==='fix',c=fix?Math.round(gcost(u.v,u.b[i]-1)/2):gcost(u.v,u.b[i]);
+ if(u.coins<c){$('#gres').textContent='เหรียญไม่พอ';return}u.coins-=c;
+ if(fix){u.hp[i]=0;gsay('ซ่อม '+GBL[i][1])}else{u.b[i]++;gsay((u.b[i]>1?'อัปเกรด ':'สร้าง ')+GBL[i][1])}
+ if(u.b.every(l=>l>=GMAXL)&&!u.hp.some(x=>x)){u.v++;u.b=[0,0,0,0,0];u.hp=[0,0,0,0,0];u.coins+=100*u.v;gsay(`🎉 ปลดล็อก ${GVIL[u.v%GVIL.length]}! โบนัส 🪙${100*u.v}`);$('#gres').textContent='หมู่บ้านเสร็จสมบูรณ์! ปลดล็อกหมู่บ้านใหม่'}
+ gsave(u.id);grender()}
+function gpick(){let r=Math.random()*100;for(const[k,w]of GW){if((r-=w)<0)return k}return'coin'}
+$('#gsp').onclick=()=>{const u=gU(),M=G.mult;if(G.busy||u.energy<M)return;G.busy=true;if(u.energy>=GMAXE)u.t=Date.now();u.energy-=M;grender();
+ const ks=Object.keys(GSY),rs=[0,1,2].map(i=>$('#gr'+i));rs.forEach(r=>r.classList.add('sp'));
+ const iv=setInterval(()=>rs.forEach(r=>r.textContent=GSY[ks[Math.floor(Math.random()*5)]]),90);
+ setTimeout(()=>{clearInterval(iv);const k=gpick();rs.forEach(r=>{r.classList.remove('sp');r.textContent=GSY[k]});let t;
+  if(k==='coin'){const n=(80+Math.floor(Math.random()*120))*M;u.coins+=n;t=`ได้เหรียญ 🪙${n}`}
+  else if(k==='ham'){u.ham++;t='ได้ค้อน 🔨 +1'}
+  else if(k==='shd'){if(u.shd<3){u.shd++;t='ได้โล่ 🛡️ +1'}else{u.coins+=100*M;t='โล่เต็ม แปลงเป็นเหรียญ 🪙'+100*M}}
+  else if(k==='pig'){u.pig++;t='ได้ลูกหมู 🐷 +1 (ปล้นได้ 1 ครั้ง)'}
+  else{const n=3*M;u.energy=Math.min(GMAXE+20,u.energy+n);t=`ได้พลังงานฟรี ⚡+${n}`}
+  gsay(`หมุน x${M}: ${t}`);$('#gres').textContent=t;G.busy=false;gsave(u.id);grender()},900)};
+const gtargets=()=>list.filter(c=>String(c.id)!==String(G.cur));
+function gpanel(h){const p=$('#gpan');p.innerHTML=h;p.hidden=false;p.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function gchoose(kind){gpanel(`<b>${kind==='atk'?'🔨 เลือกหมู่บ้านที่จะโจมตี':'🐷 เลือกหมู่บ้านที่จะปล้น'}</b><div class="ggrid">`+gtargets().map(c=>{const t=gu(c.id);return`<button class="btn" type="button" data-n="${c.id}" style="flex-direction:column;border-radius:16px">${gav(c.id,44)}${esc(c.nick||c.name)}<span class="gmute">ด่าน ${t.v+1} ${t.shd?'🛡️':''}</span></button>`}).join('')+`</div><div class="row" style="margin-top:10px"><button class="btn" id="gcx" type="button">ปิด</button></div>`);
+ $('#gcx').onclick=()=>$('#gpan').hidden=true;$('#gpan').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>kind==='atk'?gattack(b.dataset.n):graid(b.dataset.n))}
+$('#gatk').onclick=()=>gchoose('atk');$('#graid').onclick=()=>gchoose('raid');
+function gattack(n){const u=gU(),t=gu(n),nm=gname(n);u.ham--;let m;
+ if(t.shd>0){t.shd--;m=`โจมตี ${nm} แต่โดนโล่ป้องกัน 🛡️`}
+ else{const ok=t.b.map((l,i)=>l>0&&!t.hp[i]?i:-1).filter(i=>i>=0);
+  if(!ok.length){u.coins+=50;m=`${nm} ไม่มีสิ่งก่อสร้างให้โจมตี ได้เหรียญปลอบใจ 🪙50`}
+  else{const i=ok[Math.floor(Math.random()*ok.length)];t.hp[i]=1;u.coins+=60;m=`💥 โจมตี ${GBL[i][1]} ของ ${nm} สำเร็จ! ได้ 🪙60`;t.log.unshift(`${gname(u.id)} โจมตี ${GBL[i][1]} ของคุณ ต้องซ่อม`)}}
+ gsay(m);gsave(u.id,t.id);$('#gpan').hidden=true;$('#gres').textContent=m;grender()}
+function graid(n){const u=gU(),t=gu(n),nm=gname(n);u.pig--;gsave(u.id);grender();
+ const loot=[0,0,0,0,0,0];[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,2).forEach(i=>loot[i]=1);
+ let left=3,won=0;const amt=Math.max(80,150*(t.v+1));
+ const draw=()=>{gpanel(`<b>🐷 ปล้น ${esc(nm)}</b> <span class="gmute">ขุดได้อีก ${left} ครั้ง</span><div class="gdig">`+loot.map((l,i)=>`<button class="btn" type="button" data-i="${i}" ${l<0?'disabled':''}>${l===-2?'💰':l<0?'🕳️':'🟫'}</button>`).join('')+`</div><div>ได้แล้ว 🪙${won}</div>`);
+  $('#gpan').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(loot[i]===1){loot[i]=-2;won+=amt}else loot[i]=-1;left--;draw();
+   if(left===0||loot.filter(x=>x===-2).length===2){$('#gpan').querySelectorAll('button').forEach(x=>x.disabled=true);const g=Math.min(won,t.coins);u.coins+=g;t.coins-=g;
+    const m=g?`ปล้น ${nm} ได้ 🪙${g}`:`ขุดไม่เจออะไรเลยใน ${nm}`;gsay(m);if(g)t.log.unshift(`${gname(u.id)} ปล้นเหรียญของคุณ 🪙${g}`);gsave(u.id,t.id);
+    setTimeout(()=>{$('#gpan').hidden=true;$('#gres').textContent=m;grender()},1000)}})};
+ draw()}
+setInterval(()=>{if(G.cur&&!G.busy&&$('#gm').classList.contains('on')&&$('#gpan').hidden)grender()},1000);
+setInterval(gpull,15000);
+// ===== END GAME =====
 applyMode();pull();setInterval(pull,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
 </script>
 </body>
